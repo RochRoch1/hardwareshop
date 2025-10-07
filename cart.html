@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - T-Shirt Project</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .order-parameters {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+    
+        .order-parameter {
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .parameter-label {
+            display: inline-block;
+            width: 100px;
+            font-weight: normal;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 30px;
+            background-color: #ecf0f1;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+        
+        .empty-cart p {
+            font-size: 18px;
+            color: #2c3e50;
+        }
+        
+        .empty-cart a {
+            color: #e67e22;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .empty-cart a:hover {
+            text-decoration: underline;
+        }
+        
+        .order-params {
+            display: none;
+        }
+        
+        .color-display {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 5px;
+        }
+        
+        .color-display.black {
+            background-color: #000000;
+        }
+        
+        .color-display.white {
+            background-color: #FFFFFF;
+            border: 1px solid #ddd;
+        }
+        
+        .color-display.red {
+            background-color: #FF0000;
+        }
+        
+        .color-display.blue {
+            background-color: #0000FF;
+        }
+        
+        .color-display.green {
+            background-color: #00FF00;
+        }
+        
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        
+        .cart-item-details {
+            display: flex;
+            align-items: center;
+        }
+        
+        .cart-quantity {
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .empty-cart {
+            display: none;
+        }
+        
+        .remove-item {
+            color: #e74c3c;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2 class="logo">JLM Tee Shop</h2>
+        <div class="nav-buttons">
+            <a href="products.html" class="nav-button">⇦</a>
+            <a href="cart.html" class="nav-button active">Cart</a>
+            <a href="index.html" class="nav-button">Logout</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <h1>Your Shopping Cart</h1>
+        
+        <div class="cart-container">
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Size</th>
+                        <th>Color</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+            </table>
+            
+            <div class="cart-summary">
+                <div class="cart-total">
+                    Total: <span id="cart-total-price">$0.00</span>
+                </div>
+                
+                <a href="checkout.html" class="checkout-btn">Proceed to Checkout</a>
+            </div>
+        </div>
+        
+        <div class="empty-cart">
+            <p>Your cart is empty. <a href="products.html">Continue shopping</a> to add products to your cart.</p>
+        </div>
+        
+    </div>
+
+    <script src="cart.js"></script>
+</body>
+</html>
