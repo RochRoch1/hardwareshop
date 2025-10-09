@@ -3,92 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shopping Cart - T-Shirt Project</title>
+    <title>Shopping Cart - Hardware Tools Project</title>
     <link rel="stylesheet" href="styles.css">
     <style>
-        .order-parameters {
-            margin-top: 20px;
-            padding: 15px;
-            background-color: #f8f9fa;
-            border-radius: 8px;
-            border: 1px solid #ddd;
-        }
-    
-        .order-parameter {
-            margin-bottom: 10px;
-            font-weight: bold;
-        }
-        
-        .parameter-label {
-            display: inline-block;
-            width: 100px;
-            font-weight: normal;
-        }
-
         .empty-cart {
             text-align: center;
-            padding: 30px;
+            padding: 40px;
             background-color: #ecf0f1;
             border-radius: 15px;
             margin-top: 20px;
+            display: none;
         }
         
         .empty-cart p {
             font-size: 18px;
             color: #2c3e50;
+            margin-bottom: 20px;
         }
         
         .empty-cart a {
             color: #e67e22;
             text-decoration: none;
             font-weight: bold;
+            font-size: 16px;
         }
         
         .empty-cart a:hover {
             text-decoration: underline;
-        }
-        
-        .order-params {
-            display: none;
-        }
-        
-        .color-display {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            display: inline-block;
-            vertical-align: middle;
-            margin-right: 5px;
-        }
-        
-        .color-display.black {
-            background-color: #000000;
-        }
-        
-        .color-display.white {
-            background-color: #FFFFFF;
-            border: 1px solid #ddd;
-        }
-        
-        .color-display.red {
-            background-color: #FF0000;
-        }
-        
-        .color-display.blue {
-            background-color: #0000FF;
-        }
-        
-        .color-display.green {
-            background-color: #00FF00;
-        }
-        
-        .cart-item-image {
-            width: 60px;
-            height: 60px;
-            object-fit: cover;
-            border-radius: 4px;
-            margin-right: 10px;
-            vertical-align: middle;
+            color: #d35400;
         }
         
         .cart-item-details {
@@ -96,48 +38,170 @@
             align-items: center;
         }
         
+        .cart-item-details strong {
+            font-size: 16px;
+            color: #2c3e50;
+        }
+        
         .cart-quantity {
             text-align: center;
             font-weight: bold;
-        }
-        
-        .empty-cart {
-            display: none;
+            font-size: 16px;
+            color: #34495e;
         }
         
         .remove-item {
             color: #e74c3c;
             cursor: pointer;
             font-weight: bold;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        .remove-item:hover {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .cart-container {
+            background-color: #ecf0f1;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+        
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .cart-table th {
+            background-color: #34495e;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 16px;
+        }
+        
+        .cart-table td {
+            padding: 15px;
+            border-bottom: 1px solid #bdc3c7;
+            font-size: 15px;
+        }
+        
+        .cart-table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .cart-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .cart-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #34495e;
+            border-radius: 8px;
+        }
+        
+        .cart-total {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .checkout-btn {
+            padding: 15px 30px;
+            background-color: #e67e22;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .checkout-btn:hover {
+            background-color: #d35400;
+            transform: scale(1.05);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .clear-cart-btn {
+            padding: 10px 20px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .clear-cart-btn:hover {
+            background-color: #c0392b;
+        }
+
+        @media screen and (max-width: 768px) {
+            .cart-table th,
+            .cart-table td {
+                padding: 10px;
+                font-size: 14px;
+            }
+            
+            .cart-summary {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .cart-total {
+                font-size: 20px;
+            }
         }
     </style>
 </head>
 <body>
     <header>
-        <h2 class="logo">JLM Tee Shop</h2>
+        <h2 class="logo">JLM Hardware Tools Shop</h2>
         <div class="nav-buttons">
-            <a href="products.html" class="nav-button">⇦</a>
+            <a href="products.html" class="nav-button">← Back to Shop</a>
             <a href="cart.html" class="nav-button active">Cart</a>
             <a href="index.html" class="nav-button">Logout</a>
         </div>
     </header>
 
     <div class="container">
-        <h1>Your Shopping Cart</h1>
+        <div class="cart-header">
+            <h1>Your Shopping Cart</h1>
+            <button class="clear-cart-btn" id="clearCartBtn" style="display: none;">Clear Cart</button>
+        </div>
         
-        <div class="cart-container">
+        <div class="cart-container" style="display: none;">
             <table class="cart-table">
                 <thead>
                     <tr>
                         <th>Product</th>
-                        <th>Size</th>
-                        <th>Color</th>
-                        <th>Quantity</th>
+                        <th style="text-align: center;">Quantity</th>
                         <th>Price</th>
-                        <th>Action</th>
+                        <th style="text-align: center;">Action</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="cartTableBody">
+                    
                 </tbody>
             </table>
             
@@ -151,7 +215,8 @@
         </div>
         
         <div class="empty-cart">
-            <p>Your cart is empty. <a href="products.html">Continue shopping</a> to add products to your cart.</p>
+            <p>🛒 Your cart is empty.</p>
+            <a href="products.html">Continue shopping to add products to your cart →</a>
         </div>
         
     </div>

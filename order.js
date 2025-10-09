@@ -1,69 +1,112 @@
 document.addEventListener('DOMContentLoaded', function() {
+    console.log('=== ORDER PAGE LOADED ===');
+    
     const urlParams = new URLSearchParams(window.location.search);
-    
-    // Try both parameter options for maximum compatibility
-    const productName = urlParams.get('product') || 'T-Shirt';
-    // Check both price and productPrice parameters
-    const productPrice = parseFloat(urlParams.get('price')) || 
-                         parseFloat(urlParams.get('productPrice')) || 19.99;
-    
-    // Update the product name in the page header
-    document.getElementById('productName').textContent = productName;
-    
-    // Update the hidden input values to match the URL parameters
-    document.querySelector('input[name="productName"]').value = productName;
-    document.querySelector('input[name="productPrice"]').value = productPrice;
+    const productName = urlParams.get('name');
+    const productPrice = parseFloat(urlParams.get('price'));
+    const productId = urlParams.get('product');
 
-    const orderForm = document.getElementById('order-form');
-    
-    orderForm.addEventListener('submit', function(event) {
-        event.preventDefault(); 
-
-        const size = document.querySelector('input[name="size"]:checked');
-        const color = document.querySelector('input[name="color"]:checked');
-        const quantity = document.getElementById('quantity');
-        
-        let isValid = true;
-        
-        if (!size) {
-            document.querySelector('.size-options + .error-message').style.display = 'block';
-            isValid = false;
-        } else {
-            document.querySelector('.size-options + .error-message').style.display = 'none';
-        }
-        
-        if (!color) {
-            document.querySelector('.color-options + .error-message').style.display = 'block';
-            isValid = false;
-        } else {
-            document.querySelector('.color-options + .error-message').style.display = 'none';
-        }
-        
-        if (!quantity.value || quantity.value < 1 || quantity.value > 10) {
-            quantity.nextElementSibling.style.display = 'block';
-            isValid = false;
-        } else {
-            quantity.nextElementSibling.style.display = 'none';
-        }
-        
-        if (isValid) {
-            const cartItem = {
-                id: generateUniqueId(),
-                productName: productName,
-                price: productPrice,
-                size: size.value,
-                color: color.value,
-                quantity: parseInt(quantity.value)
-            };
-
-            let cart = JSON.parse(localStorage.getItem('jlmTeeShopCart')) || [];
-            cart.push(cartItem);
-            localStorage.setItem('jlmTeeShopCart', JSON.stringify(cart));
-            window.location.href = 'cart.html';
-        }
+    console.log('Product Info:', {
+        name: productName,
+        price: productPrice,
+        id: productId
     });
 
-    function generateUniqueId() {
-        return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+    const productNameElement = document.getElementById('productName');
+    if (productName && productNameElement) {
+        productNameElement.textContent = productName;
+    } else {
+        if (productNameElement) {
+            productNameElement.textContent = 'Product not found';
+        }
+        console.error('Product name missing!');
     }
+
+    const orderForm = document.getElementById('order-form');
+    const quantityInput = document.getElementById('quantity');
+    const errorMessage = document.querySelector('.error-message');
+    
+    if (!orderForm) {
+        console.error('Order form not found!');
+        return;
+    }
+    
+    if (errorMessage) {
+        errorMessage.style.display = 'none';
+    }
+    
+    orderForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        console.log('Form submitted');
+        
+        const quantity = parseInt(quantityInput.value);
+        console.log('Quantity:', quantity);
+        
+        if (quantity < 1 || quantity > 10 || isNaN(quantity)) {
+            console.log('Invalid quantity');
+            if (errorMessage) {
+                errorMessage.style.display = 'block';
+                errorMessage.textContent = 'Please enter a quantity between 1 and 10.';
+            }
+            return;
+        }
+        
+        if (errorMessage) {
+            errorMessage.style.display = 'none';
+        }
+        
+        const cartItem = {
+            id: `${productId}-${Date.now()}`,
+            productId: productId,
+            productName: productName,
+            price: productPrice,
+            quantity: quantity
+        };
+        
+        console.log('Cart item created:', cartItem);
+        
+        let cart = [];
+        const existingCart = localStorage.getItem('jlmShopCart');
+        
+        if (existingCart) {
+            try {
+                cart = JSON.parse(existingCart);
+                console.log('Existing cart loaded:', cart);
+            } catch (e) {
+                console.error('Error parsing cart:', e);
+                cart = [];
+            }
+        }
+        
+        cart.push(cartItem);
+        console.log('Updated cart:', cart);
+        
+        localStorage.setItem('jlmShopCart', JSON.stringify(cart));
+        console.log('Cart saved to localStorage');
+        
+        const savedCart = localStorage.getItem('jlmShopCart');
+        console.log('Verification - saved cart:', savedCart);
+        
+        alert(`✓ ${productName} (Quantity: ${quantity}) added to cart!\n\nPrice: $${(productPrice * quantity).toFixed(2)}`);
+        
+        console.log('Redirecting to cart.html...');
+        window.location.href = 'cart.html';
+    });
+    
+    if (quantityInput) {
+        quantityInput.addEventListener('input', function() {
+            const quantity = parseInt(this.value);
+            if (quantity < 1 || quantity > 10 || isNaN(quantity)) {
+                if (errorMessage) {
+                    errorMessage.style.display = 'block';
+                }
+            } else {
+                if (errorMessage) {
+                    errorMessage.style.display = 'none';
+                }
+            }
+        });
+    }
+    
+    console.log('=== ORDER PAGE SETUP COMPLETE ===');
 });
